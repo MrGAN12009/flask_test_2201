@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - Мой личный блог{% endblock %}
+
+{% block content %}
+<article class="post-detail">
+    <header class="post-header">
+        <h2>{{ post.title }}</h2>
+        <div class="post-meta">
+            <span class="author">Автор: {{ post.author.username }}</span>
+            <span class="date">Опубликовано: {{ post.created_at.strftime('%d.%m.%Y в %H:%M') }}</span>
+            {% if post.updated_at != post.created_at %}
+                <span class="updated">Обновлено: {{ post.updated_at.strftime('%d.%m.%Y в %H:%M') }}</span>
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="post-content">
+        {{ post.content|safe }}
+    </div>
+
+    <footer class="post-footer">
+        <a href="{{ url_for('index') }}" class="btn">← Вернуться к списку постов</a>
+    </footer>
+</article>
+{% endblock %}
+

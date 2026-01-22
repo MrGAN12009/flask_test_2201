@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Мой личный блог{% endblock %}
+
+{% block content %}
+<div class="blog-header">
+    <h2>Добро пожаловать в мой блог!</h2>
+    <p>Здесь я делюсь своими мыслями, идеями и опытом.</p>
+</div>
+
+<div class="posts-list">
+    {% if posts.items %}
+        {% for post in posts.items %}
+        <article class="post-preview">
+            <h3><a href="{{ url_for('post_detail', slug=post.slug) }}">{{ post.title }}</a></h3>
+            <div class="post-meta">
+                <span class="author">Автор: {{ post.author.username }}</span>
+                <span class="date">{{ post.created_at.strftime('%d.%m.%Y') }}</span>
+            </div>
+            {% if post.excerpt %}
+                <p class="excerpt">{{ post.excerpt }}</p>
+            {% else %}
+                <p class="excerpt">{{ post.content[:200] }}...</p>
+            {% endif %}
+            <a href="{{ url_for('post_detail', slug=post.slug) }}" class="read-more">Читать далее →</a>
+        </article>
+        {% endfor %}
+
+        <!-- Пагинация -->
+        {% if posts.has_prev or posts.has_next %}
+        <div class="pagination">
+            {% if posts.has_prev %}
+                <a href="{{ url_for('index', page=posts.prev_num) }}" class="btn">← Назад</a>
+            {% endif %}
+            
+            <span class="page-info">Страница {{ posts.page }} из {{ posts.pages }}</span>
+            
+            {% if posts.has_next %}
+                <a href="{{ url_for('index', page=posts.next_num) }}" class="btn">Вперёд →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    {% else %}
+        <div class="no-posts">
+            <p>Постов пока нет. Зайдите позже!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+
